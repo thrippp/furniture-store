@@ -1,0 +1,13 @@
+{
+  "crews": [
+    {"code": "BR-1", "name": "Бригада доставки и сборки № 1", "zones": ["Z1", "Z2"], "capacity": 3},
+    {"code": "BR-2", "name": "Бригада доставки и сборки № 2", "zones": ["Z1", "Z2", "Z3"], "capacity": 2}
+  ],
+  "bookings": [
+    {"date": "2026-11-05", "crew": "BR-1", "count": 3},
+    {"date": "2026-11-05", "crew": "BR-2", "count": 2},
+    {"date": "2026-11-06", "crew": "BR-1", "count": 3},
+    {"date": "2026-11-06", "crew": "BR-2", "count": 1}
+  ],
+  "days_off": ["2026-11-04"]
+}

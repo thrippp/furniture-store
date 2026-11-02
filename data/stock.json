@@ -1,0 +1,15 @@
+[
+  {"warehouse": "WH-0", "article": "SF-101", "qty": 1, "reserved": 0},
+  {"warehouse": "WH-1", "article": "SF-101", "qty": 4, "reserved": 1},
+  {"warehouse": "WH-0", "article": "SF-103", "qty": 1, "reserved": 1},
+  {"warehouse": "WH-1", "article": "SF-104", "qty": 2, "reserved": 0},
+  {"warehouse": "WH-1", "article": "BD-201", "qty": 3, "reserved": 0},
+  {"warehouse": "WH-0", "article": "WD-301", "qty": 0, "reserved": 0},
+  {"warehouse": "WH-1", "article": "WD-301", "qty": 2, "reserved": 1},
+  {"warehouse": "WH-1", "article": "WD-303", "qty": 1, "reserved": 0},
+  {"warehouse": "WH-0", "article": "TB-401", "qty": 1, "reserved": 0},
+  {"warehouse": "WH-1", "article": "TB-401", "qty": 3, "reserved": 0},
+  {"warehouse": "WH-0", "article": "CH-501", "qty": 2, "reserved": 0},
+  {"warehouse": "WH-1", "article": "CH-501", "qty": 1, "reserved": 0},
+  {"warehouse": "WH-1", "article": "CM-601", "qty": 5, "reserved": 2}
+]

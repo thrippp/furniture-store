@@ -1,0 +1,16 @@
+[
+  {"article": "SF-101", "name": "Диван-кровать «Неаполь»", "category": "Диваны", "supplier": "SUP-1", "material": "велюр", "color": "серый", "width": 2200, "depth": 950, "height": 900, "price": 54990, "assembly": true},
+  {"article": "SF-102", "name": "Диван угловой «Монреаль»", "category": "Диваны", "supplier": "SUP-1", "material": "рогожка", "color": "бежевый", "width": 2650, "depth": 1650, "height": 880, "price": 72990, "assembly": true},
+  {"article": "SF-103", "name": "Диван прямой «Лофт»", "category": "Диваны", "supplier": "SUP-2", "material": "экокожа", "color": "серый", "width": 1900, "depth": 900, "height": 850, "price": 41990, "assembly": false},
+  {"article": "SF-104", "name": "Диван-кровать «Сканди»", "category": "Диваны", "supplier": "SUP-2", "material": "велюр", "color": "зеленый", "width": 2100, "depth": 980, "height": 920, "price": 58490, "assembly": true},
+  {"article": "BD-201", "name": "Кровать «Верона» 160×200", "category": "Кровати", "supplier": "SUP-3", "material": "ЛДСП", "color": "дуб сонома", "width": 1720, "depth": 2080, "height": 1000, "price": 32990, "assembly": true},
+  {"article": "BD-202", "name": "Кровать с подъемным механизмом «Олимп»", "category": "Кровати", "supplier": "SUP-3", "material": "велюр", "color": "серый", "width": 1760, "depth": 2150, "height": 1100, "price": 48990, "assembly": true},
+  {"article": "WD-301", "name": "Шкаф-купе «Прайм» трехдверный", "category": "Шкафы", "supplier": "SUP-3", "material": "ЛДСП", "color": "белый", "width": 1800, "depth": 600, "height": 2400, "price": 45990, "assembly": true},
+  {"article": "WD-302", "name": "Шкаф распашной «Классика»", "category": "Шкафы", "supplier": "SUP-4", "material": "МДФ", "color": "орех", "width": 1200, "depth": 550, "height": 2100, "price": 29990, "assembly": true},
+  {"article": "WD-303", "name": "Шкаф-купе «Стиль» с зеркалом", "category": "Шкафы", "supplier": "SUP-4", "material": "ЛДСП", "color": "серый", "width": 2000, "depth": 620, "height": 2400, "price": 52990, "assembly": true},
+  {"article": "TB-401", "name": "Стол обеденный раздвижной «Модена»", "category": "Столы", "supplier": "SUP-4", "material": "массив березы", "color": "орех", "width": 1400, "depth": 850, "height": 750, "price": 23990, "assembly": true},
+  {"article": "TB-402", "name": "Стол письменный «Студент»", "category": "Столы", "supplier": "SUP-3", "material": "ЛДСП", "color": "белый", "width": 1200, "depth": 600, "height": 750, "price": 9990, "assembly": true},
+  {"article": "CH-501", "name": "Стул «Лагуна»", "category": "Стулья", "supplier": "SUP-4", "material": "велюр", "color": "серый", "width": 460, "depth": 540, "height": 900, "price": 5490, "assembly": false},
+  {"article": "CH-502", "name": "Стул «Венский»", "category": "Стулья", "supplier": "SUP-4", "material": "массив бука", "color": "орех", "width": 420, "depth": 500, "height": 880, "price": 6990, "assembly": false},
+  {"article": "CM-601", "name": "Комод «Мира» четыре ящика", "category": "Комоды", "supplier": "SUP-3", "material": "ЛДСП", "color": "дуб сонома", "width": 800, "depth": 420, "height": 950, "price": 12490, "assembly": true}
+]

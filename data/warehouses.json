@@ -1,0 +1,4 @@
+[
+  {"code": "WH-0", "name": "Склад магазина в ТЦ", "priority": 0, "lead_days": 0},
+  {"code": "WH-1", "name": "Распределительный центр (Химки)", "priority": 1, "lead_days": 2}
+]
