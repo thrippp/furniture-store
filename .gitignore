@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+orders/
+.venv/
+.vscode/
+.DS_Store
