@@ -7,11 +7,13 @@ from storage import index_by
 
 def is_active(promo, day):
     """Действует ли акция в указанный день (границы включительно)."""
-    return date.fromisoformat(promo["start"]) <= day <= date.fromisoformat(promo["end"])
+    start = date.fromisoformat(promo["start"])
+    end = date.fromisoformat(promo["end"])
+    return start <= day <= end
 
 
 def discount_percent(product, promotions, promo_percent, day):
-    """Скидка на товар, %: наибольшая из скидки по промокоду и действующих акций.
+    """Скидка на товар, %: наибольшая из скидки по промокоду и акций.
 
     Скидки не суммируются — покупателю предоставляется одна, самая выгодная.
     """
@@ -40,19 +42,23 @@ def calc_order_cost(lines, catalog, tariffs, delivery, promo_code, day):
     """Рассчитывает стоимость заказа.
 
     lines    — позиции {"article", "qty"};
-    delivery — None (самовывоз) или {"distance_km", "floor", "elevator", "assembly"};
+    delivery — None (самовывоз) или словарь с ключами
+               "distance_km", "floor", "elevator", "assembly";
     promo_code — промокод или None; day — дата оформления.
     Сложность O(m·a + z), где m — позиций, a — акций, z — зон доставки.
     """
     products = index_by(catalog, "article")
-    promo_percent = tariffs["promo_codes"].get(promo_code, 0) if promo_code else 0
+    promo_percent = 0
+    if promo_code:
+        promo_percent = tariffs["promo_codes"].get(promo_code, 0)
 
     details = []
     goods_total = discount_total = assembly_base = 0.0
     items_count = 0
     for line in lines:
         product = products[line["article"]]
-        percent = discount_percent(product, tariffs["promotions"], promo_percent, day)
+        percent = discount_percent(product, tariffs["promotions"],
+                                   promo_percent, day)
         amount = product["price"] * line["qty"]
         discount = round(amount * percent / 100, 2)
         net = amount - discount
@@ -71,18 +77,22 @@ def calc_order_cost(lines, catalog, tariffs, delivery, promo_code, day):
     delivery_cost = lifting_cost = assembly_cost = 0.0
     zone = None
     if delivery is not None:
-        zone, extra_km = find_zone(delivery["distance_km"], tariffs["delivery_zones"])
+        zone, extra_km = find_zone(delivery["distance_km"],
+                                   tariffs["delivery_zones"])
         if net_total < tariffs["free_delivery_from"]:
-            delivery_cost = zone["price"] + extra_km * tariffs["extra_km_price"]
+            delivery_cost = (zone["price"]
+                             + extra_km * tariffs["extra_km_price"])
         if delivery["floor"] > 1:
             if delivery["elevator"]:
-                lifting_cost = tariffs["lift_elevator_item_price"] * items_count
+                lifting_cost = (tariffs["lift_elevator_item_price"]
+                                * items_count)
             else:
                 lifting_cost = (tariffs["lift_floor_item_price"]
                                 * (delivery["floor"] - 1) * items_count)
         if delivery.get("assembly") and assembly_base > 0:
-            assembly_cost = max(tariffs["assembly_min"],
-                                round(assembly_base * tariffs["assembly_rate"], 2))
+            assembly_cost = max(
+                tariffs["assembly_min"],
+                round(assembly_base * tariffs["assembly_rate"], 2))
 
     return {
         "lines": details,
@@ -93,5 +103,6 @@ def calc_order_cost(lines, catalog, tariffs, delivery, promo_code, day):
         "delivery_cost": round(delivery_cost, 2),
         "lifting_cost": round(lifting_cost, 2),
         "assembly_cost": round(assembly_cost, 2),
-        "total": round(net_total + delivery_cost + lifting_cost + assembly_cost, 2),
+        "total": round(net_total + delivery_cost + lifting_cost
+                       + assembly_cost, 2),
     }

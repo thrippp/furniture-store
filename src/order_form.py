@@ -1,25 +1,27 @@
-"""Форматирование результатов для вывода в консоль (бланк заказа и таблицы)."""
+"""Форматирование результатов для вывода в консоль: таблицы и бланк заказа."""
 
 WIDTH = 78
 
 
 def money(value):
     """Сумма в рублях в формате «54 990,00»."""
-    text = f"{value:,.2f}".replace(",", " ").replace(".", ",")
-    return text
+    return f"{value:,.2f}".replace(",", " ").replace(".", ",")
 
 
 def header(title):
     """Заголовок раздела вывода."""
-    return "\n" + "=" * WIDTH + "\n" + title.center(WIDTH) + "\n" + "=" * WIDTH
+    line = "=" * WIDTH
+    return "\n" + line + "\n" + title.center(WIDTH) + "\n" + line
 
 
 def format_selection(products):
     """Таблица подобранных товаров."""
-    rows = [f"{'Артикул':<8} {'Наименование':<34} {'Габариты, мм':<16} {'Цена, руб.':>12}"]
+    rows = [f"{'Артикул':<8} {'Наименование':<34} "
+            f"{'Габариты, мм':<16} {'Цена, руб.':>12}"]
     for p in products:
         size = f"{p['width']}×{p['depth']}×{p['height']}"
-        rows.append(f"{p['article']:<8} {p['name'][:34]:<34} {size:<16} {money(p['price']):>12}")
+        rows.append(f"{p['article']:<8} {p['name'][:34]:<34} "
+                    f"{size:<16} {money(p['price']):>12}")
     if not products:
         rows.append("Подходящих товаров не найдено")
     return "\n".join(rows)
@@ -27,43 +29,56 @@ def format_selection(products):
 
 def format_reservations(reservations, shortages):
     """Результат резервирования и недостающие позиции."""
-    rows = [f"{'Артикул':<8} {'Источник':<10} {'Кол-во':>6}  {'Готовность':<10}"]
+    rows = [f"{'Артикул':<8} {'Источник':<10} {'Кол-во':>6}  "
+            f"{'Готовность':<10}"]
     for r in reservations:
-        rows.append(f"{r['article']:<8} {r['warehouse']:<10} {r['qty']:>6}  {r['ready_date']:%d.%m.%Y}")
+        rows.append(f"{r['article']:<8} {r['warehouse']:<10} "
+                    f"{r['qty']:>6}  {r['ready_date']:%d.%m.%Y}")
     for s in shortages:
-        rows.append(f"{s['article']:<8} {s['supplier'] + '*':<10} {s['qty']:>6}  {s['ready_date']:%d.%m.%Y}")
+        rows.append(f"{s['article']:<8} {s['supplier'] + '*':<10} "
+                    f"{s['qty']:>6}  {s['ready_date']:%d.%m.%Y}")
     if shortages:
-        rows.append("* нет на складах — позиция включается в заявку поставщику")
+        rows.append("* нет на складах — позиция включается "
+                    "в заявку поставщику")
     return "\n".join(rows)
+
+
+def total_line(title, value):
+    """Строка итогов бланка: название слева, сумма справа."""
+    return f"{title:<56}{money(value):>22}"
 
 
 def format_order_form(order):
     """Бланк заказа покупателя."""
     cost = order["cost"]
+    customer = order["customer"]
     lines = [
         f"Заказ № {order['number']} от {order['date']:%d.%m.%Y}",
-        f"Покупатель: {order['customer']['name']}, тел. {order['customer']['phone']}",
+        f"Покупатель: {customer['name']}, тел. {customer['phone']}",
         f"Продавец-консультант: {order['seller']}",
         "-" * WIDTH,
-        f"{'Наименование':<34} {'Кол.':>4} {'Цена':>11} {'Скидка':>7} {'Сумма':>14}",
+        f"{'Наименование':<34} {'Кол.':>4} {'Цена':>11} "
+        f"{'Скидка':>7} {'Сумма':>14}",
     ]
     for d in cost["lines"]:
-        lines.append(f"{d['name'][:34]:<34} {d['qty']:>4} {money(d['price']):>11} "
+        lines.append(f"{d['name'][:34]:<34} {d['qty']:>4} "
+                     f"{money(d['price']):>11} "
                      f"{str(d['percent']) + '%':>7} {money(d['net']):>14}")
     lines += [
         "-" * WIDTH,
-        f"{'Стоимость товаров без скидки':<56}{money(cost['goods_total']):>22}",
-        f"{'Скидка':<56}{money(cost['discount_total']):>22}",
-        f"{'Доставка (зона ' + str(cost['zone']) + ')':<56}{money(cost['delivery_cost']):>22}",
-        f"{'Подъем на этаж':<56}{money(cost['lifting_cost']):>22}",
-        f"{'Сборка':<56}{money(cost['assembly_cost']):>22}",
-        f"{'ИТОГО К ОПЛАТЕ':<56}{money(cost['total']):>22}",
+        total_line("Стоимость товаров без скидки", cost["goods_total"]),
+        total_line("Скидка", cost["discount_total"]),
+        total_line(f"Доставка (зона {cost['zone']})", cost["delivery_cost"]),
+        total_line("Подъем на этаж", cost["lifting_cost"]),
+        total_line("Сборка", cost["assembly_cost"]),
+        total_line("ИТОГО К ОПЛАТЕ", cost["total"]),
         "-" * WIDTH,
     ]
     slot = order["delivery_slot"]
     if slot:
-        lines.append(f"Доставка и сборка: {slot['date']:%d.%m.%Y}, {slot['crew']}, "
-                     f"адрес: {order['address']}")
+        lines.append(f"Доставка и сборка: {slot['date']:%d.%m.%Y}, "
+                     f"{slot['crew']}, адрес: {order['address']}")
     else:
-        lines.append("Свободный слот доставки в горизонте планирования не найден")
+        lines.append("Свободный слот доставки в горизонте планирования "
+                     "не найден")
     return "\n".join(lines)

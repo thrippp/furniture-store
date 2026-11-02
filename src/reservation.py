@@ -1,4 +1,4 @@
-"""Алгоритм 2. Проверка наличия и резервирование мебели на складах (операция A21)."""
+"""Алгоритм 2. Проверка наличия и резервирование на складах (операция A21)."""
 from datetime import timedelta
 
 from storage import index_by
@@ -10,7 +10,7 @@ def free_qty(row):
 
 
 def build_stock_index(stock):
-    """Индекс остатков: (склад, артикул) -> строка остатка. Строится за O(s)."""
+    """Индекс остатков: (склад, артикул) -> строка остатка, O(s)."""
     return {(row["warehouse"], row["article"]): row for row in stock}
 
 
@@ -60,8 +60,9 @@ def reserve_items(lines, stock, warehouses, suppliers, catalog, today):
 
 
 def ready_date(reservations, shortages, today):
-    """Дата, когда весь заказ будет на складе: максимум дат готовности позиций."""
-    dates = [r["ready_date"] for r in reservations] + [s["ready_date"] for s in shortages]
+    """Дата готовности всего заказа: максимум дат готовности позиций."""
+    dates = ([r["ready_date"] for r in reservations]
+             + [s["ready_date"] for s in shortages])
     return max(dates) if dates else today
 
 

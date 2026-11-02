@@ -3,7 +3,7 @@ from datetime import timedelta
 
 
 def build_bookings(crews_data):
-    """Индекс занятости бригад: (дата ISO, код бригады) -> число заказов, O(b)."""
+    """Индекс занятости: (дата ISO, код бригады) -> число заказов, O(b)."""
     return {(b["date"], b["crew"]): b["count"] for b in crews_data["bookings"]}
 
 
