@@ -13,6 +13,8 @@
 - `src/order_form.py` — вывод таблиц и бланка заказа.
 - `src/main.py` — демонстрационный сценарий обслуживания покупателя.
 - `java/` — объектно-ориентированная реализация тех же алгоритмов на Java 21 (Maven).
+- `db/` — физическая модель данных для PostgreSQL 16: `schema.sql` (21 таблица, ограничения, индексы, представления), `data.sql` (справочники и контрольный заказ, формируется `json_to_sql.py`), `queries.sql`, `checks.sql`, `init.sh`.
+- `tests/` — модульные тесты Python (unittest); тесты Java — в `java/src/test`.
 - `docs/` — модель процесса (Ramus, IDEF0), логическая модель данных, схемы алгоритмов.
 
 ## Запуск
@@ -28,3 +30,14 @@ Java-версия (нужны JDK 21 и Maven 3.9):
     cd java
     mvn package
     java -jar target/furniture-store-1.0.jar ../data
+
+## База данных
+
+    export PGHOST=localhost PGUSER=postgres PGDATABASE=furniture
+    sh db/init.sh                 # схема и данные
+    psql -f db/queries.sql        # запросы по операциям процесса
+
+## Тесты и качество кода
+
+    python3 -m unittest discover -s tests -v      # 27 тестов Python
+    cd java && mvn test pmd:pmd                   # 30 тестов JUnit, JaCoCo, PMD
