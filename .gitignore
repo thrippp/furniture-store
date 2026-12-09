@@ -4,3 +4,4 @@ orders/
 .venv/
 .vscode/
 .DS_Store
+java/target/
