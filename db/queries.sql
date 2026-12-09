@@ -16,8 +16,8 @@ FROM v_stock_free WHERE article = 'CH-501' ORDER BY priority;
 SELECT name, quantity, sale_price, percent, net_amount
 FROM v_order_lines WHERE order_no = '20261103-001';
 
-SELECT o.order_no, o.goods_total, o.discount_total, d.delivery_cost,
-       d.lifting_cost, d.assembly_cost, o.total,
+SELECT o.order_no, o.goods_total - o.discount_total AS goods_net,
+       d.delivery_cost + d.lifting_cost + d.assembly_cost AS services, o.total,
        o.total = o.goods_total - o.discount_total + d.delivery_cost
                  + d.lifting_cost + d.assembly_cost AS total_ok
 FROM customer_order o JOIN delivery d USING (order_no);
