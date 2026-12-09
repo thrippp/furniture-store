@@ -2,6 +2,7 @@
 from datetime import timedelta
 
 from storage import index_by
+from validation import check_lines
 
 
 def free_qty(row):
@@ -21,11 +22,13 @@ def reserve_items(lines, stock, warehouses, suppliers, catalog, today):
     Возвращает (reservations, shortages):
       reservations — что и где зарезервировано, с датой готовности к отгрузке;
       shortages    — недостающее количество для заявки поставщику.
-    Остатки в stock изменяются (увеличивается поле reserved).
+    Остатки в stock изменяются (увеличивается поле reserved); при ошибке
+    во входных данных исключение ValueError возникает до изменений.
     Сложность O(s + m·w), где s — строк остатков, m — позиций, w — складов.
     """
-    stock_index = build_stock_index(stock)
     products = index_by(catalog, "article")
+    check_lines(lines, products)
+    stock_index = build_stock_index(stock)
     supplier_index = index_by(suppliers, "code")
     ordered_wh = sorted(warehouses, key=lambda w: w["priority"])
 
