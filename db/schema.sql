@@ -3,6 +3,7 @@
 -- появившиеся при физическом проектировании: промокоды, зоны бригад, выходные дни,
 -- тарифы услуг, резервы позиций на складах, заявки поставщикам и их позиции.
 
+SET client_min_messages = warning;
 DROP SCHEMA IF EXISTS furniture CASCADE;
 CREATE SCHEMA furniture;
 SET search_path TO furniture;
