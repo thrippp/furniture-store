@@ -38,7 +38,8 @@ class SelectionTest(unittest.TestCase):
 
     def test_tc05_material_and_color_lists(self):
         """TC-05: фильтр по списку материалов и цветов."""
-        found = select_furniture(self.catalog, {"materials": ["массив березы"]})
+        found = select_furniture(self.catalog,
+                                 {"materials": ["массив березы"]})
         self.assertTrue(found)
         self.assertTrue(all(p["material"] == "массив березы" for p in found))
 

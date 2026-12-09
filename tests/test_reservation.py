@@ -61,6 +61,11 @@ class ReservationTest(unittest.TestCase):
                           {"article": "XX-000", "qty": 1}])
         self.assertEqual(self.row("WH-0", "SF-101")["reserved"], 0)
 
+    def test_tc29_empty_order_rejected(self):
+        """TC-29: заказ без позиций — ошибка ввода."""
+        with self.assertRaises(ValueError):
+            self.reserve([])
+
 
 if __name__ == "__main__":
     unittest.main()

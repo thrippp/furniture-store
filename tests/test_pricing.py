@@ -105,6 +105,13 @@ class PricingTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.cost(lines, promo="TC100")
 
+    def test_tc30_negative_distance_rejected(self):
+        """TC-30: отрицательное расстояние доставки — ошибка ввода."""
+        with self.assertRaises(ValueError):
+            self.cost([{"article": "TB-402", "qty": 1}],
+                      {"distance_km": -1, "floor": 1, "elevator": False,
+                       "assembly": False})
+
 
 if __name__ == "__main__":
     unittest.main()
